@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090910">
+<title>NexAnime — The Next World of Anime</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090910;color:#f5f3ff;font-family:Arial,sans-serif}
+header{padding:19px 5%;display:flex;align-items:center;justify-content:space-between;background:#10101b;border-bottom:1px solid #29243b;position:sticky;top:0;z-index:5}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px}
+.logo span{color:#a78bfa}
+nav a{color:#c4b5fd;text-decoration:none;margin-left:15px;font-size:13px}
+.hero{padding:55px 6% 45px;background:linear-gradient(120deg,#21133e,#100f20 65%,#090910)}
+.hero small{color:#c4b5fd;letter-spacing:3px}
+.hero h1{font-size:42px;margin:15px 0}
+.hero p{color:#c4c0d3;line-height:1.6;max-width:440px}
+.search{display:flex;max-width:500px;margin-top:25px}
+.search input{min-width:0;flex:1;padding:15px;border:1px solid #51436f;background:#171525;color:white;border-radius:9px 0 0 9px;font-size:15px;outline:none}
+.search button{background:#8b5cf6;color:white;border:0;padding:0 20px;border-radius:0 9px 9px 0;font-weight:bold}
+section{padding:30px 5%}
+.section-title{display:flex;justify-content:space-between;align-items:center}
+.section-title h2{font-size:22px}
+.section-title span{color:#a78bfa;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.anime{min-width:0;cursor:pointer}
+.anime img{width:100%;aspect-ratio:3/4.2;object-fit:cover;border-radius:9px;background:#211c32}
+.anime h3{font-size:13px;line-height:1.4;margin:8px 0 4px}
+.anime p{font-size:11px;color:#a9a3ba;margin:0}
+.status{text-align:center;color:#aaa3bd;padding:30px}
+footer{padding:30px 6%;background:#10101b;color:#aaa3bd;text-align:center;font-size:12px;line-height:1.8}
+footer strong{color:#a78bfa}
+#details{display:none;padding:25px 6%;background:#151123}
+#details img{width:120px;border-radius:9px;float:left;margin-right:16px}
+#details h2{margin-top:0}
+#details p{color:#c4bfd0;line-height:1.6;font-size:13px}
+#details button{background:#8b5cf6;color:white;border:0;border-radius:7px;padding:10px 15px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}.hero h1{font-size:55px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">NEX<span>ANIME</span></div>
+ <nav><a href="#home">Home</a><a href="#trending">Anime</a><a href="#about">About</a></nav>
+</header>
+
+<main id="home">
+ <div class="hero">
+  <small>THE NEXT WORLD OF ANIME</small>
+  <h1>Discover your<br>next adventure.</h1>
+  <p>Explore anime, discover new stories and find your next favourite series. Welcome to NexAnime.</p>
+  <div class="search">
+   <input id="searchInput" placeholder="Search anime..." aria-label="Search anime">
+   <button onclick="searchAnime()">Search</button>
+  </div>
+ </div>
+
+ <section id="trending">
+  <div class="section-title">
+   <h2 id="heading">Trending Anime</h2>
+   <span>DISCOVER MORE ✦</span>
+  </div>
+  <div id="animeGrid" class="grid">
+   <div class="status">Loading anime for you...</div>
+  </div>
+ </section>
+
+ <div id="details">
+  <button onclick="closeDetails()">← Back to anime</button>
+  <div id="detailContent"></div>
+ </div>
+</main>
+
+<footer id="about">
+ <strong>NEXANIME</strong><br>
+ The Next World of Anime.<br>
+ Anime information powered by AniList.<br>
+ NexAnime is an independent anime discovery project.
+</footer>
+
+<script>
+const API="https://graphql.anilist.co";
+const grid=document.getElementById("animeGrid");
+
+function escapeHTML(value=""){
+ return String(value).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+async function loadAnime(search=""){
+ grid.innerHTML='<div class="status">Finding anime...</div>';
+ const query=`
+ query($search:String){
+  Page(perPage:18){
+   media(type:ANIME,search:$search,sort:TRENDING_DESC){
+    id
+    title{english romaji}
+    coverImage{large}
+    averageScore
+    episodes
+    seasonYear
+    genres
+    description(asHtml:false)
+   }
+  }
+ }`;
+ try{
+  const response=await fetch(API,{
+   method:"POST",
+   headers:{"Content-Type":"application/json","Accept":"application/json"},
+   body:JSON.stringify({query,variables:{search:search||null}})
+  });
+  if(!response.ok)throw new Error("Anime service unavailable");
+  const result=await response.json();
+  const anime=result.data.Page.media;
+  if(!anime.length){
+   grid.innerHTML='<div class="status">No anime found. Try another search.</div>';
+   return;
+  }
+  grid.innerHTML=anime.map(a=>`
+   <article class="anime" onclick="showDetails(${a.id})">
+    <img src="${escapeHTML(a.coverImage.large)}" alt="${escapeHTML(a.title.english||a.title.romaji)}" loading="lazy">
+    <h3>${escapeHTML(a.title.english||a.title.romaji)}</h3>
+    <p>★ ${a.averageScore??"N/A"} · ${a.seasonYear??"Anime"}</p>
+   </article>
+  `).join("");
+ }catch(error){
+  grid.innerHTML='<div class="status">Could not load anime. Please check your internet connection and try again.</div>';
+ }
+}
+
+async function searchAnime(){
+ const value=document.getElementById("searchInput").value.trim();
+ document.getElementById("heading").textContent=value?"Search results":"Trending Anime";
+ loadAnime(value);
+}
+
+document.getElementById("searchInput").addEventListener("keydown",e=>{
+ if(e.key==="Enter")searchAnime();
+});
+
+async function showDetails(id){
+ const panel=document.getElementById("details");
+ const content=document.getElementById("detailContent");
+ panel.style.display="block";
+ content.innerHTML='<p>Loading anime details...</p>';
+ panel.scrollIntoView({behavior:"smooth"});
+ const query=`
+ query($id:Int){
+  Media(id:$id,type:ANIME){
+   title{english romaji}
+   coverImage{large}
+   description(asHtml:false)
+   episodes
+   averageScore
+   genres
+   seasonYear
+  }
+ }`;
+ try{
+  const r=await fetch(API,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({query,variables:{id}})
+  });
+  const a=(await r.json()).data.Media;
+  content.innerHTML=`
+   <div style="margin-top:25px;overflow:auto">
+    <img src="${escapeHTML(a.coverImage.large)}" alt="">
+    <h2>${escapeHTML(a.title.english||a.title.romaji)}</h2>
+    <p>★ ${a.averageScore??"N/A"} · ${a.episodes??"Unknown"} episodes</p>
+    <p>${escapeHTML((a.genres||[]).join(" · "))}</p>
+    <p>${escapeHTML(a.description||"No description available.")}</p>
+   </div>`;
+ }catch(e){
+  content.innerHTML="<p>Unable to load details. Please try again.</p>";
+ }
+}
+
+function closeDetails(){
+ document.getElementById("details").style.display="none";
+}
+
+loadAnime();
+</script>
+</body>
+</html>
