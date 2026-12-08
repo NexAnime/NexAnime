@@ -4,343 +4,386 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090811">
-<meta name="description" content="Discover your next anime adventure on NexAnime. Explore trending anime, search titles and discover new stories.">
+<meta name="theme-color" content="#090910">
 <title>NexAnime - The Next World of Anime</title>
 
 <style>
-:root {
-  --bg:#090811;
-  --panel:#151221;
-  --panel2:#1d1830;
-  --purple:#945cff;
-  --purple2:#b18aff;
-  --text:#f8f5ff;
-  --muted:#aaa3ba;
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
-* {box-sizing:border-box;margin:0;padding:0}
+:root {
+    --bg: #090910;
+    --panel: #151220;
+    --purple: #9857ff;
+    --purple-light: #a78bfa;
+    --text: #f5f3ff;
+    --muted: #b8afc8;
+    --border: #342847;
+}
+
+html {
+    scroll-behavior: smooth;
+}
 
 body {
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,Helvetica,sans-serif;
-  min-height:100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
 }
 
-button,input,select {font:inherit}
-button {cursor:pointer}
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
 
 header {
-  position:sticky;
-  top:0;
-  z-index:20;
-  background:#0d0b17f5;
-  border-bottom:1px solid #292337;
-  padding:18px 6%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13, 10, 22, 0.96);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #30243f;
+    padding: 19px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
 }
 
 .logo {
-  font-size:27px;
-  font-weight:900;
-  letter-spacing:-1px;
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    white-space: nowrap;
 }
 
-.logo span {color:var(--purple)}
+.logo span {
+    color: var(--purple);
+}
 
-nav {display:flex;gap:25px}
+nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
 nav a {
-  color:#c9bfdc;
-  text-decoration:none;
-  font-size:14px;
+    color: #d0c5e0;
+    text-decoration: none;
+    font-size: 16px;
 }
-nav a:hover {color:var(--purple2)}
+
+nav a:hover {
+    color: var(--purple);
+}
 
 .hero {
-  padding:95px 6% 75px;
-  background:
-  radial-gradient(ellipse at 15% 20%,#52228c55,transparent 60%),
-  linear-gradient(120deg,#1a1030,#0b0914 75%);
+    padding: 90px 6% 85px;
+    background:
+        radial-gradient(ellipse at top left, #281447 0%, transparent 60%),
+        linear-gradient(120deg, #171025, #090910);
 }
 
-.hero-inner {max-width:850px}
-
-.eyebrow {
-  color:var(--purple2);
-  letter-spacing:5px;
-  font-size:12px;
-  font-weight:bold;
-  margin-bottom:22px;
+.hero small {
+    color: #c7aaff;
+    letter-spacing: 4px;
+    font-size: 14px;
 }
 
 .hero h1 {
-  font-size:clamp(42px,8vw,76px);
-  line-height:1.08;
-  max-width:750px;
-  margin-bottom:22px;
+    font-size: clamp(38px, 6vw, 62px);
+    line-height: 1.15;
+    max-width: 700px;
+    margin: 24px 0;
 }
 
 .hero p {
-  color:#c4bdce;
-  font-size:18px;
-  line-height:1.7;
-  max-width:650px;
+    color: #c4c0d3;
+    font-size: 18px;
+    line-height: 1.7;
+    max-width: 650px;
 }
 
-.search-box {
-  display:flex;
-  max-width:650px;
-  margin-top:38px;
-  background:#171323;
-  border:1px solid #574078;
-  border-radius:13px;
-  overflow:hidden;
+.search {
+    display: flex;
+    max-width: 600px;
+    margin-top: 35px;
+    border: 1px solid #68478c;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #171320;
 }
 
-.search-box input {
-  flex:1;
-  min-width:0;
-  background:transparent;
-  color:white;
-  border:0;
-  outline:0;
-  padding:20px;
+.search input {
+    min-width: 0;
+    flex: 1;
+    padding: 19px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: white;
+    font-size: 16px;
 }
 
-.search-box button {
-  background:var(--purple);
-  color:white;
-  border:0;
-  padding:0 28px;
-  font-weight:bold;
+.search button {
+    background: var(--purple);
+    color: white;
+    border: none;
+    padding: 0 28px;
+    font-weight: bold;
 }
 
-.search-box button:hover {background:#a77aff}
-
-main {padding:65px 6%}
-
-.section-heading {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  margin-bottom:27px;
+.search button:hover {
+    background: #8143eb;
 }
 
-.section-heading h2 {font-size:26px}
-
-.section-heading p {
-  color:var(--muted);
-  font-size:13px;
-  margin-top:7px;
+main {
+    padding: 75px 5%;
+    max-width: 1500px;
+    margin: auto;
 }
 
-.tabs {
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-bottom:30px;
+.section-title {
+    margin-bottom: 35px;
 }
 
-.tab {
-  background:var(--panel);
-  border:1px solid #342b46;
-  color:#c9bfdc;
-  padding:11px 17px;
-  border-radius:30px;
+.section-title h2 {
+    font-size: 32px;
+    margin-bottom: 12px;
 }
 
-.tab.active {
-  background:var(--purple);
-  color:white;
-  border-color:var(--purple);
+.section-title p {
+    color: var(--muted);
+    font-size: 17px;
+}
+
+.tabs, .genres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.tab, .genre {
+    background: var(--panel);
+    color: #d0c5df;
+    border: 1px solid var(--border);
+    border-radius: 40px;
+    padding: 13px 22px;
+    font-size: 16px;
+    transition: .2s;
+}
+
+.tab:hover, .genre:hover {
+    border-color: var(--purple);
+    color: white;
+}
+
+.tab.active, .genre.active {
+    background: var(--purple);
+    color: white;
+    border-color: var(--purple);
+}
+
+.genres {
+    margin-top: 35px;
+    margin-bottom: 45px;
 }
 
 .anime-grid {
-  display:grid;
-  grid-template-columns:repeat(6,minmax(0,1fr));
-  gap:22px 15px;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 22px;
 }
 
 .anime-card {
-  min-width:0;
-  cursor:pointer;
-  transition:transform .2s;
+    min-width: 0;
+    background: #14111c;
+    border: 1px solid #282036;
+    border-radius: 13px;
+    overflow: hidden;
+    transition: transform .25s, border-color .25s;
 }
 
-.anime-card:hover {transform:translateY(-5px)}
+.anime-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--purple);
+}
 
 .poster {
-  position:relative;
-  overflow:hidden;
-  aspect-ratio:3/4;
-  border-radius:11px;
-  background:var(--panel2);
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    display: block;
+    object-fit: cover;
+    background: #20172d;
 }
 
-.poster img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
+.card-info {
+    padding: 14px;
 }
 
-.score {
-  position:absolute;
-  top:9px;
-  left:9px;
-  background:#090811dd;
-  color:#ffd36a;
-  padding:6px 8px;
-  border-radius:6px;
-  font-size:12px;
+.card-info h3 {
+    font-size: 16px;
+    line-height: 1.4;
+    margin-bottom: 9px;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    min-height: 44px;
 }
 
-.anime-card h3 {
-  font-size:14px;
-  margin-top:11px;
-  line-height:1.4;
-  overflow:hidden;
-  display:-webkit-box;
-  -webkit-line-clamp:2;
-  -webkit-box-orient:vertical;
+.card-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 5px;
+    color: var(--muted);
+    font-size: 12px;
 }
 
-.anime-card small {
-  display:block;
-  color:var(--muted);
-  margin-top:6px;
+.rating {
+    color: #ffc75e;
 }
 
 .status {
-  text-align:center;
-  color:var(--muted);
-  padding:40px 10px;
-  grid-column:1/-1;
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 70px 15px;
+    color: var(--muted);
+    font-size: 18px;
 }
 
 .spinner {
-  width:30px;
-  height:30px;
-  border:3px solid #382d4e;
-  border-top-color:var(--purple);
-  border-radius:50%;
-  animation:spin .8s linear infinite;
-  margin:0 auto 15px;
+    width: 48px;
+    height: 48px;
+    border: 5px solid #342747;
+    border-top-color: var(--purple);
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+    margin: 0 auto 25px;
 }
 
-@keyframes spin {to{transform:rotate(360deg)}}
-
-.genres {
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin:0 0 35px;
+@keyframes spin {
+    to { transform: rotate(360deg); }
 }
 
-.genre {
-  background:var(--panel);
-  border:1px solid #342b46;
-  color:#d6cbe9;
-  border-radius:20px;
-  padding:9px 15px;
+.retry {
+    margin-top: 22px;
+    background: var(--purple);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 13px 28px;
 }
 
-.genre:hover,.genre.active {
-  background:var(--purple);
-  color:white;
+.load-more {
+    display: block;
+    margin: 45px auto 0;
+    background: var(--panel);
+    border: 1px solid var(--purple);
+    color: white;
+    border-radius: 30px;
+    padding: 15px 35px;
 }
 
-.details {
-  display:none;
-  position:fixed;
-  inset:0;
-  background:#000d;
-  z-index:50;
-  overflow:auto;
-  padding:25px;
-  align-items:center;
-  justify-content:center;
-}
-
-.details.open {display:flex}
-
-.details-box {
-  position:relative;
-  background:#171323;
-  border:1px solid #44365c;
-  border-radius:16px;
-  max-width:750px;
-  width:100%;
-  padding:25px;
-  display:grid;
-  grid-template-columns:190px 1fr;
-  gap:25px;
-}
-
-.details-box img {
-  width:100%;
-  border-radius:10px;
-}
-
-.details-box h2 {margin:10px 0}
-
-.details-box p {
-  color:#c0b8ce;
-  line-height:1.65;
-  font-size:14px;
-  margin:12px 0;
-}
-
-.close {
-  position:absolute;
-  right:15px;
-  top:12px;
-  background:#302740;
-  border:0;
-  color:white;
-  width:35px;
-  height:35px;
-  border-radius:50%;
-  font-size:20px;
+.load-more:disabled {
+    opacity: .5;
+    cursor: not-allowed;
 }
 
 footer {
-  border-top:1px solid #292337;
-  padding:40px 6%;
-  color:var(--muted);
-  text-align:center;
-  line-height:2;
+    border-top: 1px solid #30243f;
+    text-align: center;
+    padding: 45px 20px;
+    color: var(--muted);
 }
 
-footer strong {color:var(--purple2)}
-
-@media(max-width:1000px) {
-  .anime-grid {grid-template-columns:repeat(4,minmax(0,1fr))}
+footer .logo {
+    margin-bottom: 15px;
 }
 
-@media(max-width:600px) {
-  header {padding:17px 5%}
-  .logo {font-size:23px}
-  nav {gap:13px}
-  nav a {font-size:12px}
-  .hero {padding:75px 6% 65px}
-  .hero p {font-size:16px}
-  main {padding:45px 5%}
-  .anime-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 11px}
-  .section-heading h2 {font-size:21px}
-  .anime-card h3 {font-size:12px}
-  .details {padding:12px}
-  .details-box {grid-template-columns:105px 1fr;padding:17px;gap:14px}
-  .details-box h2 {font-size:19px}
-  .details-box p {font-size:12px}
+footer p {
+    line-height: 1.8;
 }
 
-@media(max-width:350px) {
-  .anime-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width: 950px) {
+    .anime-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 17px 5%;
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 27px;
+    }
+
+    nav {
+        gap: 16px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    .hero {
+        padding: 65px 5% 60px;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    main {
+        padding: 55px 5%;
+    }
+
+    .section-title h2 {
+        font-size: 27px;
+    }
+
+    .tab, .genre {
+        padding: 12px 17px;
+        font-size: 15px;
+    }
+
+    .anime-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .card-info {
+        padding: 10px;
+    }
+
+    .card-info h3 {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 350px) {
+    nav {
+        gap: 10px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
 }
 </style>
 </head>
@@ -348,281 +391,447 @@ footer strong {color:var(--purple2)}
 <body>
 
 <header>
-  <div class="logo">NEX<span>ANIME</span></div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#anime">Anime</a>
-    <a href="#genres">Genres</a>
-    <a href="#about">About</a>
-  </nav>
+    <div class="logo">NEX<span>ANIME</span></div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#anime">Anime</a>
+        <a href="#genres">Genres</a>
+        <a href="#about">About</a>
+    </nav>
 </header>
 
 <section class="hero" id="home">
-  <div class="hero-inner">
-    <div class="eyebrow">THE NEXT WORLD OF ANIME</div>
-    <h1>Discover your next adventure.</h1>
-    <p>Explore anime, discover new stories and find your next favourite series. Welcome to NexAnime.</p>
+    <small>THE NEXT WORLD OF ANIME</small>
 
-    <form class="search-box" id="searchForm">
-      <input id="searchInput" type="search" placeholder="Search anime..." autocomplete="off">
-      <button type="submit">Search</button>
+    <h1>Discover your<br>next adventure.</h1>
+
+    <p>
+        Explore anime, discover new stories and find your
+        next favourite series. Welcome to NexAnime.
+    </p>
+
+    <form class="search" id="searchForm">
+        <input
+            type="search"
+            id="searchInput"
+            placeholder="Search anime..."
+            autocomplete="off"
+        >
+        <button type="submit">Search</button>
     </form>
-  </div>
 </section>
 
 <main id="anime">
 
-  <div class="section-heading">
-    <div>
-      <h2 id="sectionTitle">Trending Anime</h2>
-      <p id="sectionSubtitle">Discover what's popular right now.</p>
+    <div class="section-title">
+        <h2 id="sectionHeading">Trending Anime</h2>
+        <p id="sectionDescription">
+            Discover what's popular right now.
+        </p>
     </div>
-  </div>
 
-  <div class="tabs">
-    <button class="tab active" data-type="trending">Trending</button>
-    <button class="tab" data-type="airing">Currently Airing</button>
-    <button class="tab" data-type="upcoming">Upcoming</button>
-  </div>
+    <div class="tabs">
+        <button class="tab active" data-mode="trending">Trending</button>
+        <button class="tab" data-mode="airing">Currently Airing</button>
+        <button class="tab" data-mode="upcoming">Upcoming</button>
+    </div>
 
-  <div class="genres" id="genres">
-    <button class="genre active" data-genre="">All Anime</button>
-    <button class="genre" data-genre="1">Action</button>
-    <button class="genre" data-genre="2">Adventure</button>
-    <button class="genre" data-genre="4">Comedy</button>
-    <button class="genre" data-genre="8">Drama</button>
-    <button class="genre" data-genre="10">Fantasy</button>
-    <button class="genre" data-genre="14">Horror</button>
-    <button class="genre" data-genre="22">Romance</button>
-    <button class="genre" data-genre="24">Sci-Fi</button>
-    <button class="genre" data-genre="36">Slice of Life</button>
-  </div>
+    <div class="genres" id="genres">
 
-  <div class="anime-grid" id="animeGrid">
-    <div class="status"><div class="spinner"></div>Loading anime...</div>
-  </div>
+        <button class="genre active" data-genre="0">All Anime</button>
+        <button class="genre" data-genre="1">Action</button>
+        <button class="genre" data-genre="2">Adventure</button>
+        <button class="genre" data-genre="4">Comedy</button>
+        <button class="genre" data-genre="8">Drama</button>
+        <button class="genre" data-genre="10">Fantasy</button>
+        <button class="genre" data-genre="14">Horror</button>
+        <button class="genre" data-genre="22">Romance</button>
+        <button class="genre" data-genre="24">Sci-Fi</button>
+        <button class="genre" data-genre="36">Slice of Life</button>
+
+    </div>
+
+    <div class="anime-grid" id="animeGrid">
+        <div class="status">
+            <div class="spinner"></div>
+            Finding your next anime...
+        </div>
+    </div>
+
+    <button class="load-more" id="loadMore" hidden>
+        Load More Anime
+    </button>
 
 </main>
 
 <footer id="about">
-  <div class="logo">NEX<span>ANIME</span></div>
-  <p>The next world of anime.</p>
-  <p>Anime discovery, ratings and entertainment.</p>
-  <p>Anime data provided by Jikan API. NexAnime is an independent fan project and is not affiliated with MyAnimeList.</p>
-  <p>© 2026 NexAnime. All rights reserved.</p>
+    <div class="logo">NEX<span>ANIME</span></div>
+    <p>The next world of anime.</p>
+    <p>Discover stories. Explore adventures. Find your anime.</p>
+    <p>© <span id="year"></span> NexAnime. All rights reserved.</p>
 </footer>
-
-<div class="details" id="details">
-  <div class="details-box">
-    <button class="close" id="closeDetails">×</button>
-    <img id="detailImage" src="" alt="Anime poster">
-    <div>
-      <h2 id="detailTitle"></h2>
-      <div id="detailScore"></div>
-      <p id="detailInfo"></p>
-      <p id="detailSynopsis"></p>
-      <p id="detailGenres"></p>
-    </div>
-  </div>
-</div>
 
 <script>
 const API = "https://api.jikan.moe/v4";
 
 const grid = document.getElementById("animeGrid");
-const title = document.getElementById("sectionTitle");
-const subtitle = document.getElementById("sectionSubtitle");
+const searchInput = document.getElementById("searchInput");
+const loadMoreButton = document.getElementById("loadMore");
 
-let currentType = "trending";
-let currentGenre = "";
-let searchMode = false;
+let currentMode = "trending";
+let currentGenre = 0;
+let currentQuery = "";
+let currentPage = 1;
 let requestNumber = 0;
+let controller = null;
+let hasNextPage = false;
 
-function loading() {
-  grid.innerHTML = '<div class="status"><div class="spinner"></div>Finding your next anime...</div>';
-}
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+const headings = {
+    trending: [
+        "Trending Anime",
+        "Discover what's popular right now."
+    ],
+    airing: [
+        "Currently Airing",
+        "Explore anime currently releasing episodes."
+    ],
+    upcoming: [
+        "Upcoming Anime",
+        "Discover anime coming soon."
+    ]
+};
 
 function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  })[char]);
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function showLoading() {
+    grid.innerHTML = `
+        <div class="status">
+            <div class="spinner"></div>
+            Finding your next anime...
+        </div>
+    `;
+    loadMoreButton.hidden = true;
+}
+
+function showError(message, retry = true) {
+    grid.innerHTML = `
+        <div class="status">
+            <h3>Oops! Something went wrong.</h3>
+            <p style="margin-top:12px">
+                ${escapeHTML(message)}
+            </p>
+            ${retry ? `
+                <button class="retry" onclick="loadAnime()">
+                    Try Again
+                </button>
+            ` : ""}
+        </div>
+    `;
+    loadMoreButton.hidden = true;
+}
+
+function buildURL() {
+    let path;
+
+    if (currentQuery) {
+        path = "/anime";
+    } else if (currentMode === "airing") {
+        path = "/top/anime";
+    } else if (currentMode === "upcoming") {
+        path = "/seasons/upcoming";
+    } else {
+        path = "/top/anime";
+    }
+
+    const params = new URLSearchParams();
+
+    params.set("page", currentPage);
+    params.set("limit", "18");
+
+    if (currentQuery) {
+        params.set("q", currentQuery);
+        params.set("sfw", "true");
+    } else if (currentMode === "trending") {
+        params.set("filter", "bypopularity");
+    } else if (currentMode === "airing") {
+        params.set("filter", "airing");
+    }
+
+    if (currentGenre !== 0) {
+        params.set("genres", currentGenre);
+    }
+
+    return API + path + "?" + params.toString();
+}
+
+function createCard(anime) {
+    const image =
+        anime.images?.webp?.large_image_url ||
+        anime.images?.jpg?.large_image_url ||
+        "";
+
+    const title =
+        anime.title_english ||
+        anime.title ||
+        "Unknown Anime";
+
+    const score = anime.score
+        ? Number(anime.score).toFixed(1)
+        : "N/A";
+
+    const year =
+        anime.year ||
+        anime.aired?.prop?.from?.year ||
+        "Unknown";
+
+    const type = anime.type || "Anime";
+
+    return `
+        <article class="anime-card">
+
+            <a
+                href="${escapeHTML(anime.url || "#")}"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="View ${escapeHTML(title)}"
+            >
+                <img
+                    class="poster"
+                    src="${escapeHTML(image)}"
+                    alt="${escapeHTML(title)} poster"
+                    loading="lazy"
+                    onerror="this.style.visibility='hidden'"
+                >
+            </a>
+
+            <div class="card-info">
+
+                <h3>${escapeHTML(title)}</h3>
+
+                <div class="card-meta">
+                    <span>${escapeHTML(type)}</span>
+                    <span class="rating">★ ${score}</span>
+                </div>
+
+                <div class="card-meta" style="margin-top:9px">
+                    <span>${escapeHTML(year)}</span>
+                    <span>
+                        ${escapeHTML(
+                            anime.episodes
+                                ? anime.episodes + " eps"
+                                : "Episodes TBA"
+                        )}
+                    </span>
+                </div>
+
+            </div>
+        </article>
+    `;
 }
 
 async function loadAnime() {
-  const requestId = ++requestNumber;
-  loading();
 
-  let url = "";
+    const myRequest = ++requestNumber;
 
-  if (searchMode) {
-    url = `${API}/anime?q=${encodeURIComponent(searchMode)}&limit=18&sfw=true`;
-    title.textContent = "Search Results";
-    subtitle.textContent = `Results for "${searchMode}"`;
-  } else if (currentGenre) {
-    url = `${API}/anime?genres=${currentGenre}&limit=18&order_by=score&sort=desc&sfw=true`;
-    title.textContent = "Anime by Genre";
-    subtitle.textContent = "Explore stories from your favourite genres.";
-  } else if (currentType === "airing") {
-    url = `${API}/seasons/now?limit=18&sfw=true`;
-    title.textContent = "Currently Airing";
-    subtitle.textContent = "Anime from the current season.";
-  } else if (currentType === "upcoming") {
-    url = `${API}/seasons/upcoming?limit=18&sfw=true`;
-    title.textContent = "Upcoming Anime";
-    subtitle.textContent = "Discover what's coming next.";
-  } else {
-    url = `${API}/top/anime?filter=bypopularity&limit=18&sfw=true`;
-    title.textContent = "Trending Anime";
-    subtitle.textContent = "Discover what's popular right now.";
-  }
-
-  try {
-    const response = await fetch(url);
-
-    if (!response.ok) throw new Error("Anime service is temporarily unavailable.");
-
-    const result = await response.json();
-
-    if (requestId !== requestNumber) return;
-
-    if (!result.data || result.data.length === 0) {
-      grid.innerHTML = '<div class="status">No anime found. Try another search.</div>';
-      return;
+    if (controller) {
+        controller.abort();
     }
 
-    grid.innerHTML = "";
+    controller = new AbortController();
 
-    result.data.forEach(anime => {
-      const image = anime.images?.jpg?.large_image_url ||
-                    anime.images?.jpg?.image_url || "";
+    const activeController = controller;
 
-      const card = document.createElement("article");
-      card.className = "anime-card";
+    const timeoutId = setTimeout(() => {
+        activeController.abort();
+    }, 15000);
 
-      const poster = document.createElement("div");
-      poster.className = "poster";
+    if (currentPage === 1) {
+        showLoading();
+    } else {
+        loadMoreButton.disabled = true;
+        loadMoreButton.textContent = "Loading...";
+    }
 
-      const img = document.createElement("img");
-      img.src = image;
-      img.alt = anime.title || "Anime poster";
-      img.loading = "lazy";
+    try {
 
-      const score = document.createElement("span");
-      score.className = "score";
-      score.textContent = "★ " + (anime.score ?? "N/A");
+        const response = await fetch(buildURL(), {
+            signal: activeController.signal
+        });
 
-      poster.append(img, score);
+        if (myRequest !== requestNumber) return;
 
-      const name = document.createElement("h3");
-      name.textContent = anime.title || "Unknown title";
+        if (!response.ok) {
+            if (response.status === 429) {
+                throw new Error(
+                    "Too many requests. Please wait a few seconds and retry."
+                );
+            }
 
-      const info = document.createElement("small");
-      info.textContent = `${anime.type || "Anime"} · ${anime.year || anime.aired?.prop?.from?.year || "TBA"}`;
+            throw new Error(
+                "The anime service returned an error. Please try again."
+            );
+        }
 
-      card.append(poster, name, info);
+        const result = await response.json();
 
-      card.addEventListener("click", () => showDetails(anime));
+        if (myRequest !== requestNumber) return;
 
-      grid.appendChild(card);
+        if (!Array.isArray(result.data)) {
+            throw new Error("Invalid anime data received.");
+        }
+
+        const animeList = result.data;
+
+        hasNextPage = Boolean(result.pagination?.has_next_page);
+
+        if (animeList.length === 0 && currentPage === 1) {
+            grid.innerHTML = `
+                <div class="status">
+                    No anime found. Try another search or genre.
+                </div>
+            `;
+            loadMoreButton.hidden = true;
+            return;
+        }
+
+        const cards = animeList.map(createCard).join("");
+
+        if (currentPage === 1) {
+            grid.innerHTML = cards;
+        } else {
+            grid.insertAdjacentHTML("beforeend", cards);
+        }
+
+        loadMoreButton.hidden = !hasNextPage;
+
+    } catch (error) {
+
+        if (myRequest !== requestNumber) return;
+
+        if (error.name === "AbortError") {
+            showError(
+                "The request timed out after 15 seconds. Check your connection and try again."
+            );
+        } else {
+            showError(
+                error.message || "Unable to load anime. Please try again."
+            );
+        }
+
+    } finally {
+
+        clearTimeout(timeoutId);
+
+        if (myRequest === requestNumber) {
+            loadMoreButton.disabled = false;
+            loadMoreButton.textContent = "Load More Anime";
+        }
+    }
+}
+
+function updateHeading() {
+    const info = headings[currentMode];
+
+    document.getElementById("sectionHeading").textContent =
+        currentQuery ? "Search Results" : info[0];
+
+    document.getElementById("sectionDescription").textContent =
+        currentQuery
+            ? `Results for "${currentQuery}"`
+            : info[1];
+}
+
+function selectMode(mode) {
+    currentMode = mode;
+    currentQuery = "";
+    searchInput.value = "";
+    currentPage = 1;
+
+    document.querySelectorAll(".tab").forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.dataset.mode === mode
+        );
     });
 
-  } catch (error) {
-    if (requestId !== requestNumber) return;
-
-    grid.innerHTML = `
-      <div class="status">
-        Unable to load anime right now.<br>
-        Please check your internet connection and try again.
-        <br><br>
-        <button class="tab active" onclick="loadAnime()">Try Again</button>
-      </div>`;
-  }
+    updateHeading();
+    loadAnime();
 }
-
-function showDetails(anime) {
-  document.getElementById("detailImage").src =
-    anime.images?.jpg?.large_image_url || "";
-
-  document.getElementById("detailTitle").textContent =
-    anime.title || "Anime details";
-
-  document.getElementById("detailScore").textContent =
-    "★ " + (anime.score ?? "Not rated");
-
-  document.getElementById("detailInfo").textContent =
-    `${anime.type || "Anime"} · ${anime.episodes ?? "Unknown"} episodes · ${anime.status || "Unknown status"}`;
-
-  document.getElementById("detailSynopsis").textContent =
-    anime.synopsis || "No description available.";
-
-  document.getElementById("detailGenres").textContent =
-    "Genres: " + (anime.genres || []).map(g => g.name).join(", ");
-
-  document.getElementById("details").classList.add("open");
-}
-
-document.getElementById("closeDetails").addEventListener("click", () => {
-  document.getElementById("details").classList.remove("open");
-});
-
-document.getElementById("details").addEventListener("click", event => {
-  if (event.target.id === "details") {
-    event.currentTarget.classList.remove("open");
-  }
-});
-
-document.getElementById("searchForm").addEventListener("submit", event => {
-  event.preventDefault();
-
-  const query = document.getElementById("searchInput").value.trim();
-
-  if (!query) return;
-
-  searchMode = query;
-  currentGenre = "";
-
-  document.querySelectorAll(".tab").forEach(btn => btn.classList.remove("active"));
-  document.querySelectorAll(".genre").forEach(btn => btn.classList.remove("active"));
-
-  loadAnime();
-
-  document.getElementById("anime").scrollIntoView({behavior:"smooth"});
-});
 
 document.querySelectorAll(".tab").forEach(button => {
-  button.addEventListener("click", () => {
-    currentType = button.dataset.type;
-    currentGenre = "";
-    searchMode = false;
-
-    document.querySelectorAll(".tab").forEach(btn => btn.classList.remove("active"));
-    document.querySelectorAll(".genre").forEach(btn => btn.classList.remove("active"));
-
-    button.classList.add("active");
-    document.querySelector('[data-genre=""]').classList.add("active");
-
-    loadAnime();
-  });
+    button.addEventListener("click", () => {
+        selectMode(button.dataset.mode);
+    });
 });
 
 document.querySelectorAll(".genre").forEach(button => {
-  button.addEventListener("click", () => {
-    currentGenre = button.dataset.genre;
-    searchMode = false;
+    button.addEventListener("click", () => {
 
-    document.querySelectorAll(".genre").forEach(btn => btn.classList.remove("active"));
-    button.classList.add("active");
+        document.querySelectorAll(".genre").forEach(item => {
+            item.classList.remove("active");
+        });
 
-    document.querySelectorAll(".tab").forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
 
-    loadAnime();
-  });
+        currentGenre = Number(button.dataset.genre);
+        currentPage = 1;
+
+        loadAnime();
+    });
 });
 
+document.getElementById("searchForm").addEventListener(
+    "submit",
+    event => {
+        event.preventDefault();
+
+        const query = searchInput.value.trim();
+
+        if (!query) {
+            searchInput.focus();
+            return;
+        }
+
+        currentQuery = query;
+        currentPage = 1;
+
+        document.querySelectorAll(".tab").forEach(button => {
+            button.classList.remove("active");
+        });
+
+        updateHeading();
+
+        document.getElementById("anime").scrollIntoView({
+            behavior: "smooth"
+        });
+
+        loadAnime();
+    }
+);
+
+loadMoreButton.addEventListener("click", () => {
+    if (!hasNextPage || loadMoreButton.disabled) return;
+
+    currentPage++;
+    loadAnime();
+});
+
+updateHeading();
 loadAnime();
 </script>
 
 </body>
 </html>
-
 
